@@ -18,7 +18,7 @@
       </button>`;
     }).join('');
     app.innerHTML = `
-    <div class="top"><div class="who"><b style="font-size:17px">برج ${esc(pk.name)}</b><span>${litCount(p)} من ${pk.lessons.length} دور مولّع</span></div>
+    <div class="top"><div class="who"><b style="font-size:17px">برج ${esc(pk.name)}</b><span>ولّعت ${litCount(p)} من ${pk.lessons.length} ${E.plural(pk.lessons.length, 'دور', 'دورين', 'أدوار', 'دور')}</span></div>
       <div class="chips"><div class="chip amber">✦ <b>${fmt(p.sparks)}</b></div></div></div>
     <div class="pad tiny muted" style="line-height:1.7;margin-bottom:4px">اضغط على أي دور تلعبه. الدور بيتفتح لما تعدّي ٣ أسئلة صح، والشرائط الصغيرة دي الكلمات اللي اتقنتها في الدور.</div>
     <div class="tower"><div class="tower-base"></div>${floors}</div>
@@ -89,7 +89,7 @@
       <div class="stat"><b>${due.length}</b><span>مستنية مراجعة</span></div>
     </div>
     <div class="card"><h3>الدقة</h3>
-      <div class="row between tiny muted"><span>${p.stats.correct} صح من ${p.stats.answered}</span><span>${p.stats.runs} جولة · ${p.stats.floors} دور</span></div>
+      <div class="row between tiny muted"><span>${p.stats.correct} صح من ${p.stats.answered}</span><span>${p.stats.runs} ${E.plural(p.stats.runs, 'جولة', 'جولتين', 'جولات', 'جولة')} · ${p.stats.floors} ${E.plural(p.stats.floors, 'دور', 'دورين', 'أدوار', 'دور')}</span></div>
       <div class="xpbar"><i style="width:${acc}%"></i></div>
     </div>
     <div class="card"><h3>درس بدرس</h3>${rows}</div>
@@ -117,7 +117,7 @@
     }).join('');
 
     app.innerHTML = `
-    <div class="top"><div class="who"><b style="font-size:17px">المتجر</b><span>شكلك في البرج بس. مفيش حاجة بتتشرى تخلّيك تعدّي سؤال.</span></div>
+    <div class="top"><div class="who"><b style="font-size:17px">المتجر</b><span>اللي بتشتريه هنا بيغيّر شكل البرج بس — مفيش حاجة بتتشرى تعدّيك سؤال.</span></div>
       <div class="chips"><div class="chip amber">✦ <b>${fmt(p.sparks)}</b></div></div></div>
     <div class="card"><h3>إزاي بتكسب شرارات</h3>
       <div class="line"><span class="grow">إجابة صح</span><b>+1</b></div>
@@ -154,7 +154,7 @@
     const board = ids.map(id => E.state.profiles[id]).sort((a, b) => (masteredCount(b) - masteredCount(a)) || (b.xp - a.xp));
     const boardHTML = board.map((q, i) => `<div class="rank ${q.id === p.id ? 'me' : ''}">
       <div class="medal">${i + 1}</div><div class="sigil" style="width:32px;height:32px;font-size:15px;border-radius:9px">${q.sigil}</div>
-      <div class="grow"><b style="font-size:13.5px">${esc(q.name)}</b><div class="tiny muted">${masteredCount(q)} متقن · ${fmt(q.xp)} XP</div></div>
+      <div class="grow"><b style="font-size:13.5px">${esc(q.name)}</b><div class="tiny muted">${masteredCount(q)} متقن · <bdi dir="ltr">${fmt(q.xp)} XP</bdi></div></div>
       ${q.id === p.id ? '<span class="tag ok">أنت</span>' : ''}</div>`).join('');
     const achs = E.ACHS.map(a => `<div class="ach ${p.ach[a.id] ? 'got' : ''}"><div class="ic">${a.ic}</div>
       <div class="grow"><b>${a.name}</b><span>${a.desc}</span></div>${p.ach[a.id] ? '<span class="tag ok">✓</span>' : ''}</div>`).join('');
@@ -163,7 +163,7 @@
     <div class="top"><div class="sigil lg">${p.sigil}</div>
       <div class="who"><b style="font-size:18px">${esc(p.name)}</b><span>${t.cur.name} · المستوى ${li.level}</span></div></div>
     <div class="card">
-      <div class="row between tiny muted"><span>الرتبة الجاية: ${t.next ? t.next.name : 'وصلت الأخير'}</span><span>${t.next ? 'فاضل ' + Math.max(0, t.next.at - t.m) + ' كلمة' : ''}</span></div>
+      <div class="row between tiny muted"><span>الرتبة الجاية: ${t.next ? t.next.name : 'وصلت الأخير'}</span><span>${t.next ? 'فاضل ' + Math.max(0, t.next.at - t.m) + ' ' + E.plural(Math.max(0, t.next.at - t.m), 'كلمة', 'كلمتين', 'كلمات', 'كلمة') : ''}</span></div>
       <div class="xpbar"><i style="width:${t.next ? Math.min(100, Math.round((t.m - t.cur.at) / (t.next.at - t.cur.at) * 100)) : 100}%"></i></div>
       <div class="tiny muted" style="margin-top:8px">الرتبة بتتحسب بعدد الكلمات المتقنة، مش بعدد الساعات.</div>
     </div>
