@@ -31,6 +31,26 @@
     return { main: '<span dir="ltr" class="en-line">' + esc(it.q).replace('___', '<span class="blank">___</span>') + '</span>', sub: 'اختار اللي يكمّل الجملة' };
   }
   function optsAreEnglish(it) { return it.type === 'ar2en' || it.type === 'gap' || it.type === 'spell'; }
+  function whyWrong(it, choice) {
+    const w = it.choices[choice] || '', low = w.toLowerCase();
+    if (it.type === 'spell') return '«' + w + '» كتابة غلط للكلمة.';
+    if (it.type === 'en2ar') return '«' + w + '» مش معنى «' + it.en + '».';
+    if (it.type === 'ar2en') return '«' + w + '» مش الترجمة الصح لـ «' + it.ar + '».';
+    if (/ing$/.test(low)) return '«' + w + '» شكل مستمر، ولازم قبله is/are/am أو يجي بعد like.';
+    if (/(went|sent|had|did|was|were)$/.test(low)) return '«' + w + '» ماضي، والجملة هنا مش في الماضي.';
+    if (/ed$/.test(low)) return '«' + w + '» ماضي بـ ed، والجملة هنا مش في الماضي.';
+    if (/^an$/.test(low)) return '«an» بتيجي قبل الكلمة اللي تبدأ بحرف متحرك بس.';
+    if (/^a$/.test(low)) return '«a» بتيجي قبل الكلمة اللي تبدأ بحرف ساكن بس.';
+    if (/^the$/.test(low)) return '«the» للحاجة المعروفة، والجملة هنا بتتكلم عن حاجة عامة.';
+    if (/^am$/.test(low)) return '«am» بتيجي مع I بس.';
+    if (/^be$/.test(low)) return '«be» مش بتستخدم لوحدها في المضارع.';
+    if (/^much$/.test(low)) return '«much» للأسماء اللي مش بتتعد، والاسم هنا بيتعد.';
+    if (/^many$/.test(low)) return '«many» للأسماء اللي بتتعد، والاسم هنا مش بيتعد.';
+    if (/est$/.test(low)) return '«' + w + '» تفضيل، وبيحتاج the قبلها.';
+    if (/er$/.test(low)) return '«' + w + '» مقارنة بين اتنين، وبيحتاج than بعدها.';
+    if (/(goes|has|does|sends|wakes|works|plays|reads|visits|travels|becomes|protects)$/.test(low)) return '«' + w + '» بتاخد s مع he/she/it، والفاعل هنا مختلف.';
+    return '«' + w + '» مش الإجابة الصح في الجملة دي.';
+  }
 
   /* ---------- سؤال واحد ---------- */
   function askQuestion(o) {
@@ -81,11 +101,13 @@
         });
         const note = res.reason === 'fast' ? ' — جاوبت أسرع من ثانية، فمش هحسبها إتقان'
           : res.reason === 'same-day' ? ' (نفس الكلمة تاني في نفس اليوم — مش بترفع الإتقان)' : '';
+        const rightTxt = it.choices[it.a];
         document.getElementById('fb').innerHTML = `
           <div class="feedback ${correct ? 'ok' : 'bad'} fade">
             <b>${correct ? 'صح' : (timeout ? 'الوقت خلص' : 'مش صح')}${note}</b>
-            ${correct ? '' : `الإجابة الصح: <b style="display:inline">${en ? '<span class="en">' + esc(it.choices[it.a]) + '</span>' : esc(it.choices[it.a])}</b><br>`}
-            ${E.mix(it.why)}
+            ${correct ? '' : `<div style="margin-bottom:6px">${E.mix(timeout ? 'الوقت خلص قبل ما تجاوب.' : whyWrong(it, choice))}</div>
+              الصح: <b style="display:inline">${en ? '<span class="en">' + esc(rightTxt) + '</span>' : esc(rightTxt)}</b><div style="margin-top:4px">`}
+            ${E.mix(it.why)}${correct ? '' : '</div>'}
             ${res.xp ? `<div class="tiny muted" dir="ltr" style="margin-top:6px;text-align:right">+${res.xp} XP${res.sparks ? ' · +' + res.sparks + ' ✦' : ''}</div>` : ''}
             ${res.up || res.mastered ? `<div class="tiny" style="margin-top:4px;color:var(--amber)">${res.mastered ? 'الكلمة دي اتقنت' : 'الكلمة طلعت مستوى'}</div>` : ''}
           </div>`;
@@ -171,7 +193,7 @@
     E.save();
     const p2 = prof();
     runSummary({
-      title: R.cleared ? 'طلعت ' + R.cleared + (R.cleared === 1 ? ' دور' : ' أدوار') : 'جولة حلوة',
+      title: R.cleared ? 'طلعت ' + R.cleared + ' ' + E.plural(R.cleared, 'دور', 'دورين', 'أدوار', 'دور') : 'جولة حلوة',
       sub: 'كل كلمة صح بتقربك من إتقانها. اللي غلطت فيه هيرجعلك بكرة.',
       correct: R.correct, xp: R.xp, sparks: R.sparks, missed: R.missed,
       again: () => climb(lessonId), againLabel: 'اطلع تاني'
@@ -203,8 +225,11 @@
           <p class="muted" style="margin:10px 0 0">${first ? 'دور جديد اتفتح في البرج.' : 'رجعت ولّعت الدور ده تاني.'}</p>
           <p class="tiny muted" dir="ltr" style="margin:6px 0 0">+15 XP · +5 ✦</p>
         </div>
-        <div class="card" style="margin-top:18px"><div class="row between tiny muted"><span>${esc(lesson.title)}</span><span>${E.lessonMastery(prof(), lesson).m}/${lesson.items.length} متقن</span></div>
-          <div class="xpbar"><i style="width:${Math.round(E.lessonMastery(prof(), lesson).m / lesson.items.length * 100)}%"></i></div></div>
+        <div class="card" style="margin-top:18px">
+          <div class="row between tiny muted"><span>${esc(lesson.title)}</span><span>٣ من ٣ صح في الدور</span></div>
+          <div class="xpbar"><i style="width:100%"></i></div>
+          <p class="tiny muted" style="margin:10px 0 0;line-height:1.7">الإتقان بيكبر على أيام: الكلمة بتحتاج ٣ إجابات صح في ٣ أيام مختلفة. الأسئلة اللي جاوبتها دي هترجعلك مراجعة بكرة، وبعد أسبوع، لحد ما تثبت.</p>
+        </div>
         <button class="btn primary" id="ok" style="margin-top:14px">كمّل</button>
       </div>`;
       document.getElementById('ok').onclick = () => resolve();
