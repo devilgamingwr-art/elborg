@@ -29,8 +29,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:n
 .mic{display:flex;color:var(--amber)}
 .mode .tag{position:absolute;top:8px;inset-inline-start:8px}
 .btn.mode{position:relative}
-.en-line{font-family:var(--mono);font-size:26px;direction:ltr;display:inline-block;unicode-bidi:isolate}
-.blank{color:var(--amber);border-bottom:3px solid var(--amber);padding:0 6px}
+.en-line{font-family:var(--mono);font-size:25px;direction:ltr;display:block;text-align:center;unicode-bidi:isolate;line-height:1.5}
+.blank{color:var(--amber);border-bottom:2px solid var(--amber);padding:0 8px;display:inline-block;min-width:44px;line-height:1.05;vertical-align:baseline}
 .en-in{font-family:var(--mono);font-size:.94em;letter-spacing:0}
 .wrap.six{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 
