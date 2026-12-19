@@ -1,0 +1,10 @@
+{
+  "name": "البرج — لعبة إنجليزي",
+  "short_name": "البرج",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1e",
+  "theme_color": "#0a0f1e",
+  "dir": "rtl",
+  "lang": "ar"
+}
