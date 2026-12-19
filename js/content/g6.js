@@ -22,7 +22,7 @@ window.ELBORG_PACKS.g6 = {
       { id: "g6l3b", type: "ar2en", en: "recycle", ar: "يعيد التدوير", q: "يعيد التدوير", choices: ["recycle", "throw", "burn", "waste"], a: 0, why: "يعيد التدوير = recycle." },
       { id: "g6l3c", type: "en2ar", en: "rubbish", ar: "زبالة", q: "rubbish", choices: ["زبالة", "ورق", "بلاستيك", "خشب"], a: 0, why: "rubbish = زبالة." },
       { id: "g6l3d", type: "gap", en: "We should not waste water.", ar: "ماينفعش نضيع المية.", q: "We should not ___ water.", choices: ["waste", "wastes", "wasting", "wasted"], a: 0, why: "بعد should not الفعل بييجي على طول: should not waste." },
-      { id: "g6l3e", type: "gap", en: "There is too much pollution in the city.", ar: "في تلوث كتير أوي في المدينة.", q: "There is too ___ pollution in the city.", choices: ["many", "much", "a lot", "few"], a: 1, why: "pollution اسم غير معدود، فبنستخدم much مش many." }
+      { id: "g6l3e", type: "gap", en: "There is too much pollution in the city.", ar: "في تلوث كتير أوي في المدينة.", q: "There is too ___ pollution in the city.", choices: ["many", "much", "a lot", "few"], a: 1, why: "pollution اسم غير معدود، فبنستخدم much." }
     ]},
     { id: "g6l4", title: "التكنولوجيا", en: "Technology", items: [
       { id: "g6l4a", type: "en2ar", en: "screen", ar: "شاشة", q: "screen", choices: ["شاشة", "كيبورد", "ماوس", "سماعة"], a: 0, why: "screen = شاشة." },
@@ -60,6 +60,6 @@ window.ELBORG_PACKS.g6.lessons.push(
     { id: "g6l8b", type: "gap", en: "This is the tallest building in the city.", ar: "ده أطول عمارة في المدينة.", q: "This is the ___ building in the city.", choices: ["tall", "taller", "tallest", "most tall"], a: 2, why: "التفضيل بين أكتر من اتنين: the + الصفة + est." },
     { id: "g6l8c", type: "gap", en: "The Nile is the longest river.", ar: "النيل أطول نهر.", q: "The Nile is the ___ river.", choices: ["long", "longer", "longest", "most long"], a: 2, why: "the longest = الأطول." },
     { id: "g6l8d", type: "gap", en: "My phone is better than yours.", ar: "موبايلي أحسن من موبايلك.", q: "My phone is ___ than yours.", choices: ["good", "better", "best", "gooder"], a: 1, why: "good ← better ← the best. مفيش gooder." },
-    { id: "g6l8e", type: "gap", en: "This book is more interesting than that one.", ar: "الكتاب ده أمتع من ده.", q: "This book is ___ interesting than that one.", choices: ["more", "most", "much", "many"], a: 0, why: "الصفات الطويلة بتاخد more مش er: more interesting." }
+    { id: "g6l8e", type: "gap", en: "This book is more interesting than that one.", ar: "الكتاب ده أمتع من ده.", q: "This book is ___ interesting than that one.", choices: ["more", "most", "much", "many"], a: 0, why: "الصفات الطويلة بتاخد more: more interesting." }
   ]}
 );
