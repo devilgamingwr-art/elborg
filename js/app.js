@@ -209,6 +209,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const isEn = s => /^[A-Za-z0-9\s'’\-.,!?]+$/.test(String(s));
   const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  function plural(n, one, two, few, many) {
+    if (n === 1) return one; if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few; return many;
+  }
   function lang(s) { return isEn(s) ? '<span class="en">' + esc(s) + '</span>' : esc(s); }
 
   let toastT = null;
@@ -323,7 +327,7 @@
       <button class="btn mode" data-act="battle"><span class="mic">${icon('battle')}</span><span>معركة القواعد</span></button>
       <button class="btn mode" data-act="report"><span class="mic">${icon('report')}</span><span>تقريري</span></button>
     </div>
-    ${due ? `<div class="card tight" style="border-color:rgba(246,180,69,.4)"><div class="row between"><div><b style="font-size:14px">${due} كلمة مستنية مراجعة</b><div class="tiny muted" style="margin-top:3px">اللي غلطت فيه بيرجعلك بكرة وبعد أسبوع لحد ما يثبت.</div></div><button class="btn sm primary" data-act="review">راجع</button></div></div>` : ''}
+    ${due ? `<div class="card tight" style="border-color:rgba(246,180,69,.4)"><div class="row between"><div><b style="font-size:14px">${due} ${plural(due, 'كلمة مستنية مراجعة', 'كلمتين مستنيين مراجعة', 'كلمات مستنية مراجعة', 'كلمة مستنية مراجعة')}</b><div class="tiny muted" style="margin-top:3px">اللي غلطت فيه بيرجعلك بكرة وبعد أسبوع لحد ما يثبت.</div></div><button class="btn sm primary" data-act="review">راجع</button></div></div>` : ''}
     ${navHTML('home')}`;
     bindHome(app);
   };
@@ -344,7 +348,7 @@
   window.ElBorg = {
     get state() { return S; }, prof, save, pack, lesson, allItems, findItem, itemState, isDue, dueItems,
     masteredCount, litCount, lessonMastery, answerItem, levelInfo, touchStreak, checkAch, titleFor,
-    toast, sheet, closeSheet, go, route, applyTheme, icon, mix, ICONS, register: function (n, f) { ROUTES[n] = f; }, esc, lang, isEn, fmt, navHTML, bindHome,
+    toast, sheet, closeSheet, go, route, applyTheme, icon, mix, ICONS, plural, register: function (n, f) { ROUTES[n] = f; }, esc, lang, isEn, fmt, navHTML, bindHome,
     PACKS, PACK_ORDER, THEMES, LANTERNS, SIGILS, ACHS, MASTERED, DAY, todayKey, dayDiff, levelFromXp: levelInfo,
     resetProfile, deleteProfile, fastForward, seedDemo,
     start: function () { load(); if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(function(){}); const p = prof(); if (p) applyTheme(p); route(); }
