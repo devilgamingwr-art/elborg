@@ -13,7 +13,7 @@ html[data-theme="emerald"]{ --bg:#06120f; --bg2:#0a1a16; --panel:#0f231d; --pane
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);}
 body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
-.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 0 86px;position:relative}
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 0 112px;position:relative}
 .app.no-nav{padding-bottom:0}
 h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.3}
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
