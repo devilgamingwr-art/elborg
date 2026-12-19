@@ -201,7 +201,7 @@
           <div style="font-size:64px;color:var(--amber);filter:drop-shadow(0 0 26px var(--glow))">✦</div>
           <div class="big" style="color:var(--amber);font-size:30px">الفانوس ولّع</div>
           <p class="muted" style="margin:10px 0 0">${first ? 'دور جديد اتفتح في البرج.' : 'رجعت ولّعت الدور ده تاني.'}</p>
-          <p class="tiny muted" style="margin:6px 0 0">+15 XP · +5 ✦</p>
+          <p class="tiny muted" dir="ltr" style="margin:6px 0 0">+15 XP · +5 ✦</p>
         </div>
         <div class="card" style="margin-top:18px"><div class="row between tiny muted"><span>${esc(lesson.title)}</span><span>${E.lessonMastery(prof(), lesson).m}/${lesson.items.length} متقن</span></div>
           <div class="xpbar"><i style="width:${Math.round(E.lessonMastery(prof(), lesson).m / lesson.items.length * 100)}%"></i></div></div>
